@@ -7,7 +7,7 @@ public class PocketScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Debug.Log("Start");
+
     }
 
     // Update is called once per frame
@@ -16,8 +16,14 @@ public class PocketScript : MonoBehaviour
         
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerStay2D(Collider2D other)
     {
-        Debug.Log("Win");
+        if (other.transform.position.x <= transform.position.x + 0.25f && other.transform.position.x >= transform.position.x - 0.25f)
+        {
+            if (other.transform.position.y <= transform.position.y + 0.25f && other.transform.position.y >= transform.position.y - 0.25f)
+            {
+                Destroy(other.gameObject);
+            }
+        }
     }
 }

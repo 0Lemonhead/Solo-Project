@@ -19,7 +19,7 @@ public class QBallScript : MonoBehaviour
     {
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition); // Get the mouses position as a vector 2 in the game plane
         float distance = Vector2.Distance(transform.position, mousePos); // get the distance between the mouse and the ball
-        Vector2 direction = (Vector2)transform.position - mousePos; // Get the direction from the ball to the mouse position
+        Vector2 direction = ((Vector2)transform.position - mousePos).normalized; // Get the direction from the ball to the mouse position
 
         if (Input.GetMouseButtonDown(0) && distance <= 1) { dragging = true; } // If the player clicks on the ball then start dragging
 
