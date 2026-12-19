@@ -1,34 +1,58 @@
+using System.Net.Sockets;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class QBallScript : MonoBehaviour
 {
-    private Rigidbody2D rb;
+    private Rigidbody2D rb; // Rigidbody references
 
-    private bool dragging;
+    private GameObject pocket; // Variable reference to the pocket the ball is falling into
 
+    private bool dragging; // bool for if the player is clicking and dragging
+
+    public float powerMult = 1; // Shot power multiplier
+
+    private GameObject cue; // reference to cue child for aiming visualisation
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
+        rb = GetComponent<Rigidbody2D>(); // Get rigidbody component
+        cue = transform.GetChild(0).gameObject; // Get cue
     }
 
     // Update is called once per frame
     void Update()
     {
-        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition); // Get the mouses position as a vector 2 in the game plane
-        float distance = Vector2.Distance(transform.position, mousePos); // get the distance between the mouse and the ball
-        Vector2 direction = ((Vector2)transform.position - mousePos).normalized; // Get the direction from the ball to the mouse position
+        if (rb.linearVelocity == Vector2.zero && rb.angularVelocity == 0)
+        {
+            Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition); // Get the mouses position as a vector 2 in the game plane
+            float distance = Vector2.Distance(transform.position, mousePos); // get the distance between the mouse and the ball
+            Vector2 direction = (mousePos - (Vector2)transform.position).normalized; // Get the direction from the ball to the mouse position
 
-        if (Input.GetMouseButtonDown(0) && distance <= 1) { dragging = true; } // If the player clicks on the ball then start dragging
+            cue.SetActive(true); // Turn on cue
+            cue.transform.right = direction; // rotate cue to mouse pos
 
-        if (Input.GetMouseButtonUp(0) && dragging) { HitBall(distance, direction); } // When the player releases click hit the ball
+            if (Input.GetMouseButtonDown(0) && distance <= 1) // If the player clicks on the ball then start dragging
+            {
+                dragging = true;
+            }
+
+            if (Input.GetMouseButtonUp(0) && dragging) // When the player releases click hit the ball
+            {
+                HitBall(distance, direction); // call function to his ball
+            }
+        }
+        else { cue.SetActive(false); } // Turn off cue
     }
 
     void FixedUpdate()
     {
-        
+        if (pocket != null) // Check if the ball is in a pockets area
+        {
+            Vector2 pocketDir = ((Vector2)transform.position - (Vector2)pocket.transform.position).normalized; // Get direction to pocket
+            rb.linearVelocity -= pocketDir * 0.01f; // Accelerate towards pocket
+        }
     }
 
     // Function for applying hit force to ball
@@ -38,6 +62,20 @@ public class QBallScript : MonoBehaviour
 
         if (distance <= 0.5f) { return; } // Cancel if the mouse is too close to the ball
 
-        rb.linearVelocity = direction * distance; // Set the velocity of the ball to the direction of the mouse with the power based on the drag distance
+        rb.linearVelocity = -direction * distance * powerMult; // Set the velocity of the ball to the direction of the mouse with the power based on the drag distance
+    }
+
+    // Functions for pocket fall-in
+    private void OnTriggerEnter2D(Collider2D other) // Runs when entering a trigger
+    {
+        if (other.CompareTag("Pockets")) // Check that the trigger entered is a pocket
+        {
+            pocket = other.gameObject; // Set the active pocket to the one the ball is in
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision) // Runs when trigger exited
+    {
+        pocket = null; // Remove current pocket
     }
 }

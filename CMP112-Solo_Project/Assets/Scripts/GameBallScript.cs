@@ -4,42 +4,36 @@ using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 public class GameBallScript : MonoBehaviour
 {
-    private GameObject pocket;
+    private Rigidbody2D rb; // Rigidbody references
 
-    private Rigidbody2D rb;
+    private GameObject pocket; // Variable reference to the pocket the ball is falling into
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        rb = GetComponent<Rigidbody2D>(); // Get rigidbody component
     }
 
     private void FixedUpdate()
     {
-        if (pocket != null)
+        if (pocket != null) // Check if the ball is in a pockets area
         {
-            Vector2 direction = ((Vector2)transform.position - (Vector2)pocket.transform.position).normalized;
-            rb.linearVelocity -= direction * 0.01f;
+            Vector2 direction = ((Vector2)transform.position - (Vector2)pocket.transform.position).normalized; // Get direction to pocket
+            rb.linearVelocity -= direction * 0.01f; // Accelerate towards pocket
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    // Functions for pocket fall-in
+    private void OnTriggerEnter2D(Collider2D other) // Runs when entering a trigger
     {
-        if (other.CompareTag("Pockets"))
+        if (other.CompareTag("Pockets")) // Check that the trigger entered is a pocket
         {
-            pocket = other.gameObject;
-            Debug.Log("Pocket Entered");
+            pocket = other.gameObject; // Set the active pocket to the one the ball is in
         }
     }
 
-    private void OnTriggerExit2D(Collider2D collision)
+    private void OnTriggerExit2D(Collider2D collision) // Runs when trigger exited
     {
-        pocket = null;
+        pocket = null; // Remove current pocket
     }
 }
