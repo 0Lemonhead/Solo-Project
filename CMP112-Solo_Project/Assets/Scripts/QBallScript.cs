@@ -1,7 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class BallScript : MonoBehaviour
+public class QBallScript : MonoBehaviour
 {
     private Rigidbody2D rb;
 
@@ -34,7 +34,7 @@ public class BallScript : MonoBehaviour
     // Function for applying hit force to ball
     private void HitBall(float distance, Vector2 direction) 
     {
-        dragging = false;
+        dragging = false; // Set dragging to false
 
         if (distance <= 0.5f) { return; } // Cancel if the mouse is too close to the ball
 
