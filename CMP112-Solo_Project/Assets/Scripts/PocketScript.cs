@@ -18,12 +18,6 @@ public class PocketScript : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (other.transform.position.x <= transform.position.x + 0.25f && other.transform.position.x >= transform.position.x - 0.25f)
-        {
-            if (other.transform.position.y <= transform.position.y + 0.25f && other.transform.position.y >= transform.position.y - 0.25f)
-            {
-                Destroy(other.gameObject);
-            }
-        }
+
     }
 }

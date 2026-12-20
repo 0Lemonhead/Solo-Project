@@ -52,6 +52,16 @@ public class QBallScript : MonoBehaviour
         {
             Vector2 pocketDir = ((Vector2)transform.position - (Vector2)pocket.transform.position).normalized; // Get direction to pocket
             rb.linearVelocity -= pocketDir * 0.01f; // Accelerate towards pocket
+
+            if (pocket.transform.position.y <= transform.position.y + 0.25f && pocket.transform.position.y >= transform.position.y - 0.25f) // If ball is in pocket it will fall in
+            {
+                transform.localScale *= 0.9f;
+
+                if (pocket.transform.position.y <= transform.position.y + 0.2f && pocket.transform.position.y >= transform.position.y - 0.2f) // If ball is in pocket it will fall in
+                {
+                    Destroy(this.gameObject);
+                }
+            }
         }
     }
 
