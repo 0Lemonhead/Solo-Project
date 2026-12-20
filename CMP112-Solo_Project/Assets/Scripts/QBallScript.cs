@@ -6,6 +6,8 @@ public class QBallScript : MonoBehaviour
 {
     private Rigidbody2D rb; // Rigidbody references
 
+    private LineRenderer lr; // Line renderer component (for aiming)
+
     private GameObject pocket; // Variable reference to the pocket the ball is falling into
 
     private bool dragging; // bool for if the player is clicking and dragging
@@ -18,6 +20,8 @@ public class QBallScript : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>(); // Get rigidbody component
+        lr = GetComponent<LineRenderer>(); // Get line renderer component
+
         cue = transform.GetChild(0).gameObject; // Get cue
     }
 
@@ -31,7 +35,6 @@ public class QBallScript : MonoBehaviour
             Vector2 direction = (mousePos - (Vector2)transform.position).normalized; // Get the direction from the ball to the mouse position
 
             cue.SetActive(true); // Turn on cue
-            cue.transform.right = direction; // rotate cue to mouse pos
 
             if (Input.GetMouseButtonDown(0) && distance <= 1) // If the player clicks on the ball then start dragging
             {
@@ -42,8 +45,23 @@ public class QBallScript : MonoBehaviour
             {
                 HitBall(distance, direction); // call function to his ball
             }
+
+            if (dragging)
+            {
+                cue.transform.right = direction; // rotate cue to mouse pos when dragging
+
+                // Render line
+                lr.SetPosition(0, transform.position);
+                lr.SetPosition(1, (Vector2)transform.position - (direction * distance * powerMult) / 2);
+            }
+            
         }
-        else { cue.SetActive(false); } // Turn off cue
+        else 
+        { 
+            cue.SetActive(false); // Turn off cue
+            lr.SetPosition(0, transform.position);
+            lr.SetPosition(1, transform.position);
+        } 
     }
 
     void FixedUpdate()
