@@ -4,14 +4,15 @@ using UnityEngine;
 
 public class QBallScript : MonoBehaviour
 {
+    // Component references
     private Rigidbody2D rb; // Rigidbody references
-
     private LineRenderer lr; // Line renderer component (for aiming)
 
     private GameObject pocket; // Variable reference to the pocket the ball is falling into
+    public GameControllerScript GameController; // Reference to the script of the game controller
 
+    // Shot vars
     private bool dragging; // bool for if the player is clicking and dragging
-
     public float powerMult = 1; // Shot power multiplier
 
     private GameObject cue; // reference to cue child for aiming visualisation
@@ -30,6 +31,8 @@ public class QBallScript : MonoBehaviour
     {
         if (rb.linearVelocity == Vector2.zero && rb.angularVelocity == 0)
         {
+            GameController.UpdateUI(); // Update ui to show next players turn
+
             Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition); // Get the mouses position as a vector 2 in the game plane
             float distance = Vector2.Distance(transform.position, mousePos); // get the distance between the mouse and the ball
             Vector2 direction = (mousePos - (Vector2)transform.position).normalized; // Get the direction from the ball to the mouse position
@@ -49,17 +52,19 @@ public class QBallScript : MonoBehaviour
             if (dragging)
             {
                 cue.transform.right = direction; // rotate cue to mouse pos when dragging
+                cue.transform.position = mousePos; // Have cue follow mouse position asif drawing it back
 
                 // Render line
-                lr.SetPosition(0, transform.position);
-                lr.SetPosition(1, (Vector2)transform.position - (direction * distance * powerMult) / 2);
+                lr.SetPosition(0, transform.position); // Set line renderer origin to ball position
+                lr.SetPosition(1, (Vector2)transform.position - (direction * distance * powerMult) / 2); // Set line point to roughly where the ball should go based on the shot power
             }
+            else { cue.transform.position = transform.position;  } // Reset cue position when not dragging
             
         }
         else 
-        { 
+        {
             cue.SetActive(false); // Turn off cue
-            lr.SetPosition(0, transform.position);
+            lr.SetPosition(0, transform.position); // Reset line position (sub for turning it off)
             lr.SetPosition(1, transform.position);
         } 
     }
@@ -73,11 +78,11 @@ public class QBallScript : MonoBehaviour
 
             if (pocket.transform.position.y <= transform.position.y + 0.25f && pocket.transform.position.y >= transform.position.y - 0.25f) // If ball is in pocket it will fall in
             {
-                transform.localScale *= 0.9f;
+                transform.localScale *= 0.9f; // Lower the scale over time
 
-                if (pocket.transform.position.y <= transform.position.y + 0.2f && pocket.transform.position.y >= transform.position.y - 0.2f) // If ball is in pocket it will fall in
+                if (pocket.transform.position.y <= transform.position.y + 0.2f && pocket.transform.position.y >= transform.position.y - 0.2f) // If ball futher in pocket it will dissapear
                 {
-                    Destroy(this.gameObject);
+                    GameController.BallPocketed(this.gameObject); // Call the game controller function for when a ball is pocketed, in this case it will return the cue ball to its origin and end the current players turn
                 }
             }
         }
@@ -87,8 +92,11 @@ public class QBallScript : MonoBehaviour
     private void HitBall(float distance, Vector2 direction) 
     {
         dragging = false; // Set dragging to false
+        
 
         if (distance <= 0.5f) { return; } // Cancel if the mouse is too close to the ball
+
+        GameController.nextPlayerTurn = !GameController.playerTurn; // Update next turn var to the next player
 
         rb.linearVelocity = -direction * distance * powerMult; // Set the velocity of the ball to the direction of the mouse with the power based on the drag distance
     }
@@ -105,5 +113,6 @@ public class QBallScript : MonoBehaviour
     private void OnTriggerExit2D(Collider2D collision) // Runs when trigger exited
     {
         pocket = null; // Remove current pocket
+        transform.localScale = new Vector3(0.45f, 0.45f, 0); // reset scale
     }
 }

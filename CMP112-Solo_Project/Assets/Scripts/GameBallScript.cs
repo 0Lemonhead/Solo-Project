@@ -4,9 +4,11 @@ using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 public class GameBallScript : MonoBehaviour
 {
+    // Component references
     private Rigidbody2D rb; // Rigidbody references
-
     private GameObject pocket; // Variable reference to the pocket the ball is falling into
+
+    public GameControllerScript GameController;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -23,11 +25,11 @@ public class GameBallScript : MonoBehaviour
 
             if (pocket.transform.position.y <= transform.position.y + 0.25f && pocket.transform.position.y >= transform.position.y - 0.25f) // If ball is in pocket it will fall in
             {
-                transform.localScale *= 0.9f;
+                transform.localScale *= 0.9f; // Lower the scale over time
 
-                if (pocket.transform.position.y <= transform.position.y + 0.2f && pocket.transform.position.y >= transform.position.y - 0.2f) // If ball is in pocket it will fall in
+                if (pocket.transform.position.y <= transform.position.y + 0.2f && pocket.transform.position.y >= transform.position.y - 0.2f) // If ball futher in pocket it will dissapear
                 {
-                    Destroy(this.gameObject);
+                    GameController.BallPocketed(this.gameObject); // Call the game controller function for when a ball is pocketed, in this case it will return the cue ball to its origin and end the current players turn
                 }
             }
         }
@@ -45,5 +47,6 @@ public class GameBallScript : MonoBehaviour
     private void OnTriggerExit2D(Collider2D collision) // Runs when trigger exited
     {
         pocket = null; // Remove current pocket
+        transform.localScale = new Vector3(0.5f, 0.5f, 0); // reset scale
     }
 }
