@@ -240,6 +240,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4241747060702458975, guid: d3b7a2adee626984f8b3bb515fc70990, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4241747060702458975, guid: d3b7a2adee626984f8b3bb515fc70990, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7029096659080074508, guid: d3b7a2adee626984f8b3bb515fc70990, type: 3}
       propertyPath: m_Name
       value: QBall

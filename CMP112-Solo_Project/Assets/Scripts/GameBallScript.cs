@@ -5,7 +5,12 @@ using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 public class GameBallScript : MonoBehaviour
 {
     // Component references
-    private Rigidbody2D rb; // Rigidbody references
+    private Rigidbody2D rb; // Rigidbody reference
+    private AudioSource audioS;
+
+    // AudioSources
+    public AudioClip BallClick;
+
     private GameObject pocket; // Variable reference to the pocket the ball is falling into
 
     public GameControllerScript GameController;
@@ -14,6 +19,7 @@ public class GameBallScript : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>(); // Get rigidbody component
+        audioS = GetComponent<AudioSource>();
     }
 
     private void FixedUpdate()
@@ -48,5 +54,11 @@ public class GameBallScript : MonoBehaviour
     {
         pocket = null; // Remove current pocket
         transform.localScale = new Vector3(0.5f, 0.5f, 0); // reset scale
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision) // When the rigidbody collides with another
+    {
+        audioS.clip = BallClick;
+        audioS.Play();
     }
 }

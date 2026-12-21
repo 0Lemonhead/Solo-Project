@@ -1,12 +1,18 @@
 using System.Net.Sockets;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class QBallScript : MonoBehaviour
 {
     // Component references
     private Rigidbody2D rb; // Rigidbody references
     private LineRenderer lr; // Line renderer component (for aiming)
+    private AudioSource audioS;
+
+    // AudioSources
+    public AudioClip BallClick;
+    public AudioClip CueThunk;
 
     private GameObject pocket; // Variable reference to the pocket the ball is falling into
     public GameControllerScript GameController; // Reference to the script of the game controller
@@ -22,6 +28,7 @@ public class QBallScript : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>(); // Get rigidbody component
         lr = GetComponent<LineRenderer>(); // Get line renderer component
+        audioS = GetComponent<AudioSource>();
 
         cue = transform.GetChild(0).gameObject; // Get cue
     }
@@ -99,6 +106,9 @@ public class QBallScript : MonoBehaviour
         GameController.nextPlayerTurn = !GameController.playerTurn; // Update next turn var to the next player
 
         rb.linearVelocity = -direction * distance * powerMult; // Set the velocity of the ball to the direction of the mouse with the power based on the drag distance
+
+        audioS.clip = CueThunk;
+        audioS.Play();
     }
 
     // Functions for pocket fall-in
@@ -114,5 +124,11 @@ public class QBallScript : MonoBehaviour
     {
         pocket = null; // Remove current pocket
         transform.localScale = new Vector3(0.45f, 0.45f, 0); // reset scale
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision) // When the rigidbody collides with another
+    {
+        audioS.clip = BallClick;
+        audioS.Play();
     }
 }
