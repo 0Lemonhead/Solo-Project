@@ -36,6 +36,7 @@ public class QBallScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // This code is mostly my own, but the youtube golf tutorial I linked in my project document inspired some of it, mostly structurally
         if (rb.linearVelocity == Vector2.zero && rb.angularVelocity == 0)
         {
             GameController.UpdateUI(GameController.nextPlayerTurn); // Update ui to show next players turn
@@ -61,6 +62,8 @@ public class QBallScript : MonoBehaviour
                 cue.transform.right = direction; // rotate cue to mouse pos when dragging
                 cue.transform.position = mousePos; // Have cue follow mouse position asif drawing it back
 
+                // I got this code from the golf-game tutorial video i linked, also the setup for the line renderer
+                // I modified it a little bit to fit what i wanted
                 // Render line
                 lr.SetPosition(0, transform.position); // Set line renderer origin to ball position
                 lr.SetPosition(1, (Vector2)transform.position - (direction * distance * powerMult) / 2); // Set line point to roughly where the ball should go based on the shot power
@@ -99,8 +102,8 @@ public class QBallScript : MonoBehaviour
     // Function for applying hit force to ball
     private void HitBall(float distance, Vector2 direction) 
     {
+        // the following is artially from golf tutorial
         dragging = false; // Set dragging to false
-        
 
         if (distance <= 0.5f) { return; } // Cancel if the mouse is too close to the ball
 
@@ -108,6 +111,7 @@ public class QBallScript : MonoBehaviour
 
         rb.linearVelocity = -direction * distance * powerMult; // Set the velocity of the ball to the direction of the mouse with the power based on the drag distance
 
+        // This is my own
         audioS.clip = CueThunk; // change sound source to cue thunk
         audioS.volume = distance / 10; // volume based on drag distance
         audioS.Play(); // play sound

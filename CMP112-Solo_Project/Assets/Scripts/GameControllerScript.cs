@@ -45,8 +45,9 @@ public class GameControllerScript : MonoBehaviour
         winPanel.style.display = DisplayStyle.None; // Make win ui invisible
 
 
-        redBalls = GameObject.FindGameObjectsWithTag("RedBall").Length;
-        yellowBalls = GameObject.FindGameObjectsWithTag("YellowBall").Length;
+        redBalls = GameObject.FindGameObjectsWithTag("RedBall").Length; // Count how many red balls are in scene for the red players ball count
+        yellowBalls = GameObject.FindGameObjectsWithTag("YellowBall").Length; // Count how many yellow balls are in scene for the yellow players ball count
+        // This is so if i were to change the number of balls for any reason i would not have to manually change the code too
 
 
         // Use random to determine which player starts
@@ -60,9 +61,10 @@ public class GameControllerScript : MonoBehaviour
         }
         Debug.Log(playerTurn);
 
+        // Set next players turn
         nextPlayerTurn = !playerTurn;
 
-        UpdateUI(playerTurn);
+        UpdateUI(playerTurn); // Update the turn ui
     }
 
     // Update is called once per frame
@@ -76,8 +78,8 @@ public class GameControllerScript : MonoBehaviour
     {
         if (turn)
         {
-            turnPanel.style.backgroundColor = Color.softRed;
-            turnLbl.text = "Red Turn";
+            turnPanel.style.backgroundColor = Color.softRed; // Change turn panel colour
+            turnLbl.text = "Red Turn"; // Change turn label text
         }
         else
         {
@@ -85,7 +87,7 @@ public class GameControllerScript : MonoBehaviour
             turnLbl.text = "Yellow Turn";
         }
 
-        playerTurn = nextPlayerTurn; 
+        playerTurn = nextPlayerTurn; // Update the current turn
     }
 
     // Function for updating player balls and such when a ball is pocketed
@@ -151,7 +153,7 @@ public class GameControllerScript : MonoBehaviour
                     }
                 }
 
-                winPanel.style.display = DisplayStyle.Flex; // disable win ui
+                winPanel.style.display = DisplayStyle.Flex; // Make win ui visible
 
                 break;
         }

@@ -23,6 +23,6 @@ public class PocketScript : MonoBehaviour
 
     public void BallPocketed()
     {
-        audioS.Play();
+        audioS.Play(); // Play pocket fall-in sound effect
     }
 }

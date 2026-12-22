@@ -6,7 +6,7 @@ public class GameBallScript : MonoBehaviour
 {
     // Component references
     private Rigidbody2D rb; // Rigidbody reference
-    private AudioSource audioS;
+    private AudioSource audioS; // Reference to the audio source component
 
     private GameObject pocket; // Variable reference to the pocket the ball is falling into
 
@@ -16,7 +16,7 @@ public class GameBallScript : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>(); // Get rigidbody component
-        audioS = GetComponent<AudioSource>();
+        audioS = GetComponent<AudioSource>(); // Get audio source component
     }
 
     private void FixedUpdate()
@@ -28,7 +28,7 @@ public class GameBallScript : MonoBehaviour
 
             if (pocket.transform.position.y <= transform.position.y + 0.25f && pocket.transform.position.y >= transform.position.y - 0.25f) // If ball is in pocket it will fall in
             {
-                transform.localScale *= 0.9f; // Lower the scale over time
+                transform.localScale *= 0.9f; // Lower the scale over time as a pseudo-animation for falling in the pocket
 
                 if (pocket.transform.position.y <= transform.position.y + 0.2f && pocket.transform.position.y >= transform.position.y - 0.2f) // If ball futher in pocket it will dissapear
                 {
