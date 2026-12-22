@@ -38,7 +38,7 @@ public class QBallScript : MonoBehaviour
     {
         if (rb.linearVelocity == Vector2.zero && rb.angularVelocity == 0)
         {
-            GameController.UpdateUI(); // Update ui to show next players turn
+            GameController.UpdateUI(GameController.nextPlayerTurn); // Update ui to show next players turn
 
             Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition); // Get the mouses position as a vector 2 in the game plane
             float distance = Vector2.Distance(transform.position, mousePos); // get the distance between the mouse and the ball
@@ -89,6 +89,7 @@ public class QBallScript : MonoBehaviour
 
                 if (pocket.transform.position.y <= transform.position.y + 0.2f && pocket.transform.position.y >= transform.position.y - 0.2f) // If ball futher in pocket it will dissapear
                 {
+                    pocket.GetComponent<PocketScript>().BallPocketed();
                     GameController.BallPocketed(this.gameObject); // Call the game controller function for when a ball is pocketed, in this case it will return the cue ball to its origin and end the current players turn
                 }
             }
@@ -107,8 +108,9 @@ public class QBallScript : MonoBehaviour
 
         rb.linearVelocity = -direction * distance * powerMult; // Set the velocity of the ball to the direction of the mouse with the power based on the drag distance
 
-        audioS.clip = CueThunk;
-        audioS.Play();
+        audioS.clip = CueThunk; // change sound source to cue thunk
+        audioS.volume = distance / 10; // volume based on drag distance
+        audioS.Play(); // play sound
     }
 
     // Functions for pocket fall-in
@@ -128,7 +130,8 @@ public class QBallScript : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision) // When the rigidbody collides with another
     {
-        audioS.clip = BallClick;
-        audioS.Play();
+        audioS.clip = BallClick; // Set sound source to ball click
+        audioS.volume = Mathf.Clamp((rb.linearVelocityX + rb.linearVelocityY) / 20, 0.1f, 1); // alter volume based on ball speed clamped to not be too quiet
+        audioS.Play(); // play click
     }
 }

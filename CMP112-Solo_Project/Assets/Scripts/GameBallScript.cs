@@ -8,9 +8,6 @@ public class GameBallScript : MonoBehaviour
     private Rigidbody2D rb; // Rigidbody reference
     private AudioSource audioS;
 
-    // AudioSources
-    public AudioClip BallClick;
-
     private GameObject pocket; // Variable reference to the pocket the ball is falling into
 
     public GameControllerScript GameController;
@@ -35,6 +32,7 @@ public class GameBallScript : MonoBehaviour
 
                 if (pocket.transform.position.y <= transform.position.y + 0.2f && pocket.transform.position.y >= transform.position.y - 0.2f) // If ball futher in pocket it will dissapear
                 {
+                    pocket.GetComponent<PocketScript>().BallPocketed();
                     GameController.BallPocketed(this.gameObject); // Call the game controller function for when a ball is pocketed, in this case it will return the cue ball to its origin and end the current players turn
                 }
             }
@@ -58,7 +56,7 @@ public class GameBallScript : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision) // When the rigidbody collides with another
     {
-        audioS.clip = BallClick;
-        audioS.Play();
+        audioS.volume = Mathf.Clamp((rb.linearVelocityX + rb.linearVelocityY) / 20, 0.1f, 1); // volume based on balls speed clamped to not be too quiet
+        audioS.Play(); // play sound
     }
 }

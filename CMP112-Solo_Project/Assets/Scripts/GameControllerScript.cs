@@ -19,7 +19,6 @@ public class GameControllerScript : MonoBehaviour
     private Button restartBtn; // Win ui restart button
     
     // Turn vars
-    private int turns = 0; // The total number of turns taken
     public bool playerTurn; // Whos turn is it - true for red, false for yellow
     public bool nextPlayerTurn; // Whos turn is next - true for red, false for yellow
 
@@ -61,7 +60,9 @@ public class GameControllerScript : MonoBehaviour
         }
         Debug.Log(playerTurn);
 
-        UpdateUI();
+        nextPlayerTurn = !playerTurn;
+
+        UpdateUI(playerTurn);
     }
 
     // Update is called once per frame
@@ -71,9 +72,9 @@ public class GameControllerScript : MonoBehaviour
     }
 
     // Updates the ui to show which players turn it currently is
-    public void UpdateUI()
+    public void UpdateUI(bool turn)
     {
-        if (nextPlayerTurn)
+        if (turn)
         {
             turnPanel.style.backgroundColor = Color.softRed;
             turnLbl.text = "Red Turn";

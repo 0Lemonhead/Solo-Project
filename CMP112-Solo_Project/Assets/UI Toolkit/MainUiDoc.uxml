@@ -1,5 +1,5 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement name="TurnPanel" enabled="true" style="flex-grow: 1; background-color: rgb(255, 56, 27); position: absolute; width: 320px; height: 74px; top: 3px; left: 796px; align-items: center; justify-content: center;">
-        <ui:Label text="Red Turn" name="TurnLbl" style="position: absolute; top: auto; left: auto; right: auto; bottom: auto; font-size: 48px; -unity-font-definition: url(&quot;project://database/Assets/Art/Righteous-Regular.ttf?fileID=12800000&amp;guid=f52ce5b2a6794eb4eab134c09598bcd9&amp;type=3#Righteous-Regular&quot;);"/>
+    <ui:VisualElement name="TurnPanel" enabled="true" style="flex-grow: 1; background-color: rgb(255, 56, 27); position: absolute; width: 320px; height: 111px; top: 7px; left: 800px; align-items: center; justify-content: center;">
+        <ui:Label text="Red Turn" name="TurnLbl" style="position: absolute; top: auto; left: auto; right: auto; bottom: auto; font-size: 48px; -unity-font-definition: url(&quot;project://database/Assets/Art/Fonts/Righteous-Regular.ttf?fileID=12800000&amp;guid=f52ce5b2a6794eb4eab134c09598bcd9&amp;type=3#Righteous-Regular&quot;);"/>
     </ui:VisualElement>
 </ui:UXML>

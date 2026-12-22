@@ -171,8 +171,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de725913a61f6a84ebfc3422a655c23b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  BallClick: {fileID: 8300000, guid: 889ef40d16eda8b49b97a1bd0ed733ad, type: 3}
-  CueThunk: {fileID: 0}
   GameController: {fileID: 0}
 --- !u!82 &4182801693570582881
 AudioSource:
@@ -185,7 +183,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 889ef40d16eda8b49b97a1bd0ed733ad, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
